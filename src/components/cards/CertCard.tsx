@@ -22,6 +22,14 @@ export function CertCard({ cert, variant = 'grid' }: CertCardProps) {
           : 'h-[270px] max-w-[320px] flex-[1_1_260px] p-6'
       }`}
     >
+      {/* Badge as the card background: white backing keeps dark logos legible under the blue overlay. */}
+      <div aria-hidden className="absolute inset-0 bg-white">
+        <img src={cert.badge} alt="" className="h-full w-full object-contain p-3" />
+      </div>
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--navy)_83%,transparent),color-mix(in_oklab,var(--navy)_94%,transparent))]"
+      />
       <div
         className={`absolute -right-[30px] -bottom-[30px] rounded-full ${isCarousel ? 'h-40 w-40' : 'h-[170px] w-[170px]'} ${
           isCisco
@@ -40,13 +48,7 @@ export function CertCard({ cert, variant = 'grid' }: CertCardProps) {
         Certification
       </span>
 
-      <img
-        src={cert.badge}
-        alt=""
-        className={`absolute top-4 right-4 rounded-xl bg-white object-contain p-1.5 ${isCarousel ? 'h-16 w-16' : 'h-[76px] w-[76px]'}`}
-      />
-
-      <span className="relative mt-12 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+      <span className="relative mt-6 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
         {cert.level}
       </span>
 

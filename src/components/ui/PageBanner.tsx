@@ -10,6 +10,8 @@ interface PageBannerProps {
    * borrowed from the hero.
    */
   image?: string;
+  /** `badge` shows the whole image on white, to the right, under a heavier overlay. */
+  imageStyle?: 'photo' | 'badge';
   align?: 'left' | 'center';
   children?: ReactNode;
   compact?: boolean;
@@ -20,10 +22,13 @@ export function PageBanner({
   title,
   description,
   image,
+  imageStyle = 'photo',
   align = 'center',
   children,
   compact = false,
 }: PageBannerProps) {
+  const isBadge = imageStyle === 'badge';
+
   return (
     <section
       className={`relative flex items-center overflow-hidden bg-navy px-8 ${
@@ -35,7 +40,9 @@ export function PageBanner({
           src={image}
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full ${
+            isBadge ? 'bg-white object-contain object-right p-6' : 'object-cover'
+          }`}
         />
       ) : (
         <>
@@ -45,7 +52,7 @@ export function PageBanner({
         </>
       )}
 
-      {image ? <div className="absolute inset-0 bg-navy/40" /> : null}
+      {image ? <div className={`absolute inset-0 ${isBadge ? 'bg-navy/80' : 'bg-navy/40'}`} /> : null}
       <div
         className={`absolute inset-0 ${
           image

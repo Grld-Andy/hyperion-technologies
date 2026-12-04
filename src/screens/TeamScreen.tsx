@@ -22,7 +22,7 @@ export function TeamScreen() {
             <img
               src={founderPortrait}
               alt={`${founder.name}, Founder`}
-              className="aspect-square w-full rounded-full object-cover"
+              className="aspect-square w-full rounded-full object-cover object-top"
             />
 
             <div className="rounded-[14px] bg-alt p-[18px]">

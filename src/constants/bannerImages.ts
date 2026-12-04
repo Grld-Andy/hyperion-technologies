@@ -6,7 +6,6 @@ export const bannerImages = {
   about: unsplash('1522071820081-009f0129c71c'),
   services: unsplash('1531482615713-2afd69097998'),
   certifications: unsplash('1451187580459-43490279c0fa'),
-  certificationDetail: unsplash('1544197150-b99a580bb7a8'),
   contact: unsplash('1423666639041-f56000c27a9a'),
   faq: unsplash('1516321318423-f06f85e504b3'),
   gallery: unsplash('1523240795612-9a054b0db644'),

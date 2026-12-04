@@ -3,7 +3,6 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { CheckList } from '../components/ui/CheckList';
 import { PageBanner } from '../components/ui/PageBanner';
-import { bannerImages } from '../constants/bannerImages';
 import { Section } from '../components/ui/Section';
 import { getCertification } from '../constants/certifications';
 import { routes } from '../constants/navigation';
@@ -18,7 +17,8 @@ export function CertificationDetailScreen() {
   return (
     <>
       <PageBanner
-        image={bannerImages.certificationDetail}
+        image={cert.badge}
+        imageStyle="badge"
         eyebrow={`${cert.vendor} · ${cert.level}`}
         title={cert.name}
         description={cert.tagline}
@@ -27,7 +27,7 @@ export function CertificationDetailScreen() {
       >
         <Link
           to={routes.certifications}
-          className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-light"
+          className="mb-5 flex w-fit items-center gap-1.5 text-[13px] font-semibold text-gold-light"
         >
           <ArrowLeft size={15} aria-hidden />
           Back to certifications
@@ -35,14 +35,7 @@ export function CertificationDetailScreen() {
       </PageBanner>
 
       <Section background="page" padding="64px" maxWidth={1000}>
-        <div className="flex flex-wrap items-center gap-7">
-          <img
-            src={cert.badge}
-            alt={`${cert.shortName} badge`}
-            className="h-36 w-36 shrink-0 rounded-2xl bg-white object-contain p-3"
-          />
-          <p className="m-0 flex-[1_1_320px] text-[15px] leading-[1.75]">{cert.overview}</p>
-        </div>
+        <p className="m-0 text-[15px] leading-[1.75]">{cert.overview}</p>
 
         <div className="hy-grid-2 mt-12 grid grid-cols-2 gap-8">
           <CheckList heading="Who Should Take This" items={cert.whoShouldTake} />
