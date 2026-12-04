@@ -40,7 +40,13 @@ export function CertCard({ cert, variant = 'grid' }: CertCardProps) {
         Certification
       </span>
 
-      <span className="relative mt-6 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
+      <img
+        src={cert.badge}
+        alt=""
+        className={`absolute top-4 right-4 rounded-xl bg-white object-contain p-1.5 ${isCarousel ? 'h-16 w-16' : 'h-[76px] w-[76px]'}`}
+      />
+
+      <span className="relative mt-12 font-mono text-[11px] tracking-[0.08em] text-gold-light uppercase">
         {cert.level}
       </span>
 

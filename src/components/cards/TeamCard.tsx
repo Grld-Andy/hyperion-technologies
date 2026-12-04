@@ -8,7 +8,7 @@ export function TeamCard({ member }: { member: TeamMemberWithImage }) {
         src={member.imgSrc}
         alt={member.name}
         loading="lazy"
-        className="aspect-square w-full bg-alt object-cover hover:scale-110 transition-all"
+        className="aspect-square w-full bg-alt object-cover object-top origin-top hover:scale-110 transition-all"
       />
       </div>
       <div>

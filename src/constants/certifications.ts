@@ -1,3 +1,8 @@
+import ccieBadge from '../assets/certs/ccie.png';
+import ccnaBadge from '../assets/certs/ccna.png';
+import ccnpBadge from '../assets/certs/ccnp.png';
+import aPlusBadge from '../assets/certs/comptia-a-plus.png';
+import networkPlusBadge from '../assets/certs/comptia-network-plus.png';
 import { brand } from './theme';
 
 export type CertVendor = 'Cisco' | 'CompTIA';
@@ -7,6 +12,18 @@ export interface CertExamInfo {
   deliveredBy: string;
   format: string;
   note: string;
+}
+
+export interface ExamDomain {
+  name: string;
+  /** Percentage of the exam. */
+  weight: number;
+}
+
+export interface ExamBlueprint {
+  title: string;
+  details: string;
+  domains: ExamDomain[];
 }
 
 export interface CertFaq {
@@ -19,6 +36,7 @@ export interface Certification {
   vendor: CertVendor;
   name: string;
   shortName: string;
+  badge: string;
   level: string;
   tagline: string;
   duration: string;
@@ -28,6 +46,8 @@ export interface Certification {
   skillsLearned: string[];
   careerOpportunities: string[];
   examInfo: CertExamInfo;
+  /** Published domain weightings, one entry per exam (or exam version). */
+  blueprints: ExamBlueprint[];
   prepTips: string[];
   faqs: CertFaq[];
   salaryInsight: string;
@@ -39,11 +59,12 @@ export const certifications: Certification[] = [
     vendor: 'Cisco',
     name: 'Cisco Certified Network Associate (CCNA)',
     shortName: 'CCNA',
+    badge: ccnaBadge,
     level: 'Associate',
     tagline: 'The foundational credential for networking careers.',
     duration: '8-12 weeks',
     overview:
-      "CCNA validates the core skills needed to install, configure, and troubleshoot modern networks, covering networking fundamentals, IP connectivity, IP services, security fundamentals, automation, and programmability. It's the standard entry point into professional networking.",
+      'CCNA validates a broad range of fundamentals for IT careers with a single exam, 200-301. The current v1.1 exam covers network fundamentals, network access, IP connectivity, IP services, security fundamentals, and automation and programmability. Cisco is replacing it with v2.0 on 3 February 2027, which adds more troubleshooting and AI in network operations.',
     whoShouldTake: [
       'Aspiring network technicians and administrators',
       'IT support staff looking to specialize in networking',
@@ -56,34 +77,64 @@ export const certifications: Certification[] = [
       'Familiarity with fundamental IT concepts is helpful but not mandatory',
     ],
     skillsLearned: [
-      'Network fundamentals and topology architectures',
-      'IPv4 and IPv6 addressing and subnetting',
-      'Switching concepts, VLANs, and trunking',
-      'Routing concepts and configuration',
-      'Wireless networking fundamentals',
-      'Network security fundamentals and access control',
-      'Automation and programmability basics',
+      'Network components, topologies, and IPv4/IPv6 addressing and subnetting',
+      'VLANs, trunking, EtherChannel, and Rapid PVST+ Spanning Tree',
+      'Static routing, OSPF, and first hop redundancy protocols',
+      'IP services including NAT, NTP, DHCP, DNS, SNMP, and syslog',
+      'Access control lists, Layer 2 security, VPN concepts, and AAA',
+      'Wireless principles, architectures, and security',
+      'Automation, REST APIs, Ansible, and AI in network operations',
     ],
     careerOpportunities: [
-      'Network Technician',
       'Network Administrator',
-      'IT Support Specialist',
-      'Junior Network Engineer',
-      'Help Desk / NOC Analyst',
+      'Network Support Technician',
+      'Network Engineer',
+      'Network Support Engineer',
+      'Sales Engineer / Account Manager',
     ],
     examInfo: {
       examCodes: ['200-301 CCNA'],
       deliveredBy: 'Pearson VUE',
-      format: 'Single exam, multiple question types, proctored (test center or online)',
-      note: "Exam blueprints and pricing change periodically, always confirm current details on Cisco's official site before booking.",
+      format: 'One 120-minute exam: multiple choice, drag and drop, and other question types',
+      note: "The last test date for v1.1 is 2 February 2027 and v2.0 testing starts on 3 February 2027. Confirm dates and local pricing on Cisco's site before booking.",
     },
+    blueprints: [
+      {
+        title: '200-301 CCNA v1.1 (last test date: 2 February 2027)',
+        details: '120 minutes · US$300 list price',
+        domains: [
+          { name: 'Network Fundamentals', weight: 20 },
+          { name: 'Network Access', weight: 20 },
+          { name: 'IP Connectivity', weight: 25 },
+          { name: 'IP Services', weight: 10 },
+          { name: 'Security Fundamentals', weight: 15 },
+          { name: 'Automation and Programmability', weight: 10 },
+        ],
+      },
+      {
+        title: '200-301 CCNA v2.0 (testing from 3 February 2027)',
+        details: '120 minutes',
+        domains: [
+          { name: 'Network Infrastructure and Connectivity', weight: 25 },
+          { name: 'Switching and Network Access', weight: 25 },
+          { name: 'IP Routing', weight: 20 },
+          { name: 'Network Services and Security', weight: 20 },
+          { name: 'AI, and Network Operations and Management', weight: 10 },
+        ],
+      },
+    ],
     prepTips: [
-      "Build a structured study plan around Cisco's official exam topics",
+      "Decide early which version you will sit, then study from that version's exam topics",
+      'Follow the Networking Academy path: Introduction to Networks; Switching, Routing, and Wireless Essentials; Enterprise Networking, Security, and Automation',
       'Get hands-on with Cisco Packet Tracer or real/virtual lab gear early',
-      "Practice subnetting until it's automatic, not memorized",
-      'Join study groups and use official Cisco Networking Academy materials',
+      "Practice subnetting until it's automatic",
     ],
     faqs: [
+      {
+        question: 'Should I take v1.1 or wait for v2.0?',
+        answer:
+          'If you can be exam-ready by 2 February 2027, you can still sit v1.1. Otherwise, prepare for v2.0.',
+      },
       {
         question: 'Do I need prior IT experience to start CCNA?',
         answer:
@@ -101,13 +152,14 @@ export const certifications: Certification[] = [
   {
     slug: 'ccnp',
     vendor: 'Cisco',
-    name: 'Cisco Certified Network Professional (CCNP)',
-    shortName: 'CCNP',
+    name: 'Cisco Certified Network Professional (CCNP) Enterprise',
+    shortName: 'CCNP Enterprise',
+    badge: ccnpBadge,
     level: 'Professional',
-    tagline: 'Deepen your expertise and specialize in enterprise networking.',
+    tagline: 'Enterprise core plus advanced routing: ENCOR and ENARSI.',
     duration: '3-6 months',
     overview:
-      'CCNP Enterprise builds on CCNA-level knowledge with advanced routing, switching, and enterprise infrastructure topics. It requires passing a core exam plus a concentration exam in a chosen specialty.',
+      'CCNP Enterprise requires two exams: a core exam and a concentration exam. Our track pairs the core, 350-401 ENCOR (enterprise network core technologies), with the 300-410 ENARSI concentration (enterprise advanced routing and services). Each exam you pass also earns its own Cisco Certified Specialist certification.',
     whoShouldTake: [
       'Network administrators ready to move into engineering roles',
       'CCNA holders seeking career advancement',
@@ -119,29 +171,53 @@ export const certifications: Certification[] = [
       '3+ years of hands-on networking experience is typical',
     ],
     skillsLearned: [
-      'Advanced enterprise routing and switching design',
-      'Network security architecture and segmentation',
-      'Automation and programmability at scale',
-      'Wireless enterprise design and troubleshooting',
-      'SD-WAN and virtualization fundamentals',
+      'Enterprise network architecture and virtualization',
+      'Advanced troubleshooting of EIGRP, OSPF, and BGP, including redistribution and path control',
+      'VPN technologies: MPLS Layer 3 VPN and DMVPN',
+      'Infrastructure security: AAA, access control lists, uRPF, and control plane policing',
+      'Infrastructure services and assurance: SNMP, logging, DHCP, IP SLA, and NetFlow',
+      'Network automation and AI',
     ],
     careerOpportunities: [
-      'Network Engineer',
-      'Senior Network Administrator',
-      'Infrastructure Engineer',
-      'Network Security Engineer',
-      'Pre-Sales Network Consultant',
+      'Senior Network Engineer',
+      'Network Design Engineer',
+      'Systems Engineer',
+      'Network Operations Engineer',
     ],
     examInfo: {
       examCodes: ['350-401 ENCOR (core)', '300-410 ENARSI (concentration)'],
       deliveredBy: 'Pearson VUE',
-      format: 'Two exams required: one core exam plus one concentration exam',
-      note: 'Passing the core exam alone also counts toward CCIE written eligibility.',
+      format: 'Two exams: ENCOR (120 minutes) and ENARSI (90 minutes)',
+      note: 'ENCOR is also the qualifying exam for the CCIE Enterprise lab exams. Confirm current exam topics and local pricing with Cisco before booking.',
     },
+    blueprints: [
+      {
+        title: '350-401 ENCOR v1.2 (core)',
+        details: '120 minutes · US$400 list price',
+        domains: [
+          { name: 'Architecture', weight: 15 },
+          { name: 'Virtualization', weight: 10 },
+          { name: 'Infrastructure', weight: 30 },
+          { name: 'Network Assurance', weight: 10 },
+          { name: 'Security', weight: 20 },
+          { name: 'Automation and Artificial Intelligence', weight: 15 },
+        ],
+      },
+      {
+        title: '300-410 ENARSI v1.1 (concentration)',
+        details: '90 minutes · US$300 list price',
+        domains: [
+          { name: 'Layer 3 Technologies', weight: 35 },
+          { name: 'VPN Technologies', weight: 20 },
+          { name: 'Infrastructure Security', weight: 20 },
+          { name: 'Infrastructure Services', weight: 25 },
+        ],
+      },
+    ],
     prepTips: [
-      'Master CCNA fundamentals thoroughly before starting CCNP',
-      'Choose a concentration aligned with your career direction early',
-      'Build a home or virtual lab for advanced practice',
+      'Master CCNA fundamentals before starting CCNP',
+      'Follow the Networking Academy courses CCNP Enterprise: Core Networking and CCNP Enterprise: Advanced Routing',
+      'Build a home or virtual lab and practice troubleshooting, which ENARSI emphasizes',
       'Study automation and Python basics',
     ],
     faqs: [
@@ -151,8 +227,9 @@ export const certifications: Certification[] = [
           'Cisco does not formally require it, but CCNA-level knowledge is foundational and strongly recommended.',
       },
       {
-        question: 'How many exams does CCNP require?',
-        answer: 'Two: a core exam plus a concentration exam in your chosen specialty area.',
+        question: 'How many exams does CCNP Enterprise require?',
+        answer:
+          'Two: the ENCOR core exam plus one concentration exam. Our track uses ENARSI.',
       },
     ],
     salaryInsight:
@@ -161,13 +238,14 @@ export const certifications: Certification[] = [
   {
     slug: 'ccie',
     vendor: 'Cisco',
-    name: 'Cisco Certified Internetwork Expert (CCIE)',
+    name: 'Cisco Certified Internetwork Expert (CCIE) Enterprise Infrastructure',
     shortName: 'CCIE',
+    badge: ccieBadge,
     level: 'Expert',
     tagline: 'The pinnacle of Cisco networking certification.',
     duration: '6-12+ months',
     overview:
-      "CCIE is Cisco's expert-level credential, recognized worldwide for validating the ability to design, deploy, operate, and troubleshoot the most complex network infrastructures.",
+      "CCIE is Cisco's expert-level certification. For CCIE Enterprise Infrastructure you pass the 350-401 ENCOR qualifying exam and then an 8-hour hands-on lab exam.",
     whoShouldTake: [
       'Senior network engineers with several years of experience',
       'CCNP holders aiming for the top tier of network engineering',
@@ -191,11 +269,12 @@ export const certifications: Certification[] = [
       'Technical Director (Networking)',
     ],
     examInfo: {
-      examCodes: ['Qualifying written exam', '8-hour hands-on practical lab exam'],
-      deliveredBy: 'Pearson VUE (written) / Cisco-authorized lab locations',
-      format: 'Two-stage: written qualification exam, then a practical lab exam',
-      note: 'Lab exam availability and locations are limited.',
+      examCodes: ['350-401 ENCOR (qualifying)', 'CCIE Enterprise Infrastructure v1.1 lab'],
+      deliveredBy: 'Pearson VUE (qualifying exam) and Cisco (lab exam)',
+      format: '120-minute qualifying exam (US$400 list price), then an 8-hour practical lab (US$1,600 list price)',
+      note: 'The certification is valid for three years. Recertify with Continuing Education credits or by retaking exams.',
     },
+    blueprints: [],
     prepTips: [
       'Do not attempt CCIE without solid CCNP-level mastery',
       'Build extensive lab time, this exam is overwhelmingly hands-on',
@@ -216,36 +295,64 @@ export const certifications: Certification[] = [
     vendor: 'CompTIA',
     name: 'CompTIA A+',
     shortName: 'A+',
+    badge: aPlusBadge,
     level: 'Core',
     tagline: 'The industry standard for launching an IT career.',
     duration: '6-10 weeks',
     overview:
-      'CompTIA A+ is the go-to certification for IT support and technician roles, covering hardware, networking basics, mobile devices, software troubleshooting, operating systems, security, and operational procedures.',
+      'CompTIA A+ (V15) validates the skills for IT support roles across two exams. Core 1 covers mobile devices, networking, hardware, virtualization and cloud, and troubleshooting. Core 2 covers operating systems, security, software troubleshooting, and operational procedures.',
     whoShouldTake: [
       'Newcomers to IT support and help-desk roles',
       'Students seeking a widely-recognized entry credential',
       'Career changers moving into technology',
     ],
-    prerequisites: ['No formal prerequisites', 'Basic computer familiarity is helpful'],
+    prerequisites: [
+      'No formal prerequisites',
+      'CompTIA recommends 12 months of hands-on experience in an IT support specialist role',
+    ],
     skillsLearned: [
-      'PC hardware installation and troubleshooting',
-      'Mobile device support',
-      'Networking basics and connectivity troubleshooting',
-      'Operating system installation and administration',
-      'Security fundamentals and safe operating procedures',
+      'Installing, configuring, and maintaining computers, mobile devices, and end-user software',
+      'Networking basics and basic cybersecurity methods',
+      'Diagnosing and documenting hardware and software issues',
+      'Working with Windows, Linux, macOS, and mobile operating systems',
+      'Virtualization, cloud, and scripting basics',
+      'Customer support and operational procedures',
     ],
     careerOpportunities: [
-      'IT Support Technician',
-      'Help Desk Analyst',
-      'Field Service Technician',
-      'Desktop Support Specialist',
+      'IT Support Specialist',
+      'Help Desk Technician',
+      'Service Desk Analyst',
+      'Technical Support Specialist',
     ],
     examInfo: {
-      examCodes: ['220-1101 (Core 1)', '220-1102 (Core 2)'],
+      examCodes: ['220-1201 (Core 1)', '220-1202 (Core 2)'],
       deliveredBy: 'Pearson VUE',
-      format: 'Two exams required, covering hardware/networking and OS/security/procedures',
-      note: 'Exam codes are periodically refreshed by CompTIA.',
+      format: 'Two exams, each up to 90 questions in 90 minutes: multiple choice, drag and drop, and performance-based',
+      note: 'V15 launched on 25 March 2025, with retirement estimated in 2028. Both exams must be from the same version.',
     },
+    blueprints: [
+      {
+        title: 'Core 1 (220-1201)',
+        details: 'Up to 90 questions · 90 minutes · passing score 675 (scale of 100-900)',
+        domains: [
+          { name: 'Mobile Devices', weight: 13 },
+          { name: 'Networking', weight: 23 },
+          { name: 'Hardware', weight: 25 },
+          { name: 'Virtualization and Cloud Computing', weight: 11 },
+          { name: 'Hardware and Network Troubleshooting', weight: 28 },
+        ],
+      },
+      {
+        title: 'Core 2 (220-1202)',
+        details: 'Up to 90 questions · 90 minutes · passing score 700 (scale of 100-900)',
+        domains: [
+          { name: 'Operating Systems', weight: 28 },
+          { name: 'Security', weight: 28 },
+          { name: 'Software Troubleshooting', weight: 23 },
+          { name: 'Operational Procedures', weight: 21 },
+        ],
+      },
+    ],
     prepTips: [
       'Get hands-on with real hardware',
       'Use official CompTIA study guides and practice questions',
@@ -265,19 +372,20 @@ export const certifications: Certification[] = [
     vendor: 'CompTIA',
     name: 'CompTIA Network+',
     shortName: 'Network+',
+    badge: networkPlusBadge,
     level: 'Core',
     tagline: 'Vendor-neutral networking fundamentals that complement Cisco training.',
     duration: '6-10 weeks',
     overview:
-      "CompTIA Network+ validates essential networking skills and knowledge independent of any single vendor's equipment, covering network architecture, operations, security, troubleshooting, and industry standards.",
+      'CompTIA Network+ (V9) validates vendor-neutral networking skills: networking concepts, implementation, operations, security, and troubleshooting.',
     whoShouldTake: [
       'IT support technicians expanding into networking',
       'Students who want vendor-neutral grounding before or alongside Cisco tracks',
       'Junior network administrators',
     ],
     prerequisites: [
-      'CompTIA A+ is recommended but not required',
-      '9-12 months of general networking experience is suggested, though motivated beginners regularly succeed',
+      'No mandatory prerequisite',
+      'CompTIA recommends A+ plus 9 to 12 months of hands-on experience in a junior network administrator or network support role',
     ],
     skillsLearned: [
       'Network architecture and topologies',
@@ -287,17 +395,30 @@ export const certifications: Certification[] = [
       'Industry standards, protocols, and services',
     ],
     careerOpportunities: [
-      'Network Administrator',
-      'Junior Network Engineer',
+      'Technical Support Specialist',
+      'Network Operations Specialist',
       'Systems Administrator',
-      'IT Support Specialist (networking focus)',
+      'Network Support Technician',
     ],
     examInfo: {
       examCodes: ['N10-009'],
       deliveredBy: 'Pearson VUE',
-      format: 'Single exam, multiple question types, proctored',
-      note: "Confirm the current exam code and objectives on CompTIA's official site.",
+      format: 'One exam, up to 90 multiple-choice and performance-based questions in 90 minutes',
+      note: 'V9 launched on 20 June 2024, with retirement estimated in 2027. Passing score is 720 on a scale of 100-900.',
     },
+    blueprints: [
+      {
+        title: 'Network+ (N10-009)',
+        details: 'Up to 90 questions · 90 minutes · passing score 720 (scale of 100-900)',
+        domains: [
+          { name: 'Networking Concepts', weight: 23 },
+          { name: 'Network Implementation', weight: 20 },
+          { name: 'Network Operations', weight: 19 },
+          { name: 'Network Security', weight: 14 },
+          { name: 'Network Troubleshooting', weight: 24 },
+        ],
+      },
+    ],
     prepTips: [
       'Pair Network+ study with hands-on lab practice, not memorization alone',
       'Use it as a strong complement to (not replacement for) CCNA',

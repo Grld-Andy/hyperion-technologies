@@ -35,7 +35,14 @@ export function CertificationDetailScreen() {
       </PageBanner>
 
       <Section background="page" padding="64px" maxWidth={1000}>
-        <p className="m-0 text-[15px] leading-[1.75]">{cert.overview}</p>
+        <div className="flex flex-wrap items-center gap-7">
+          <img
+            src={cert.badge}
+            alt={`${cert.shortName} badge`}
+            className="h-36 w-36 shrink-0 rounded-2xl bg-white object-contain p-3"
+          />
+          <p className="m-0 flex-[1_1_320px] text-[15px] leading-[1.75]">{cert.overview}</p>
+        </div>
 
         <div className="hy-grid-2 mt-12 grid grid-cols-2 gap-8">
           <CheckList heading="Who Should Take This" items={cert.whoShouldTake} />
@@ -59,6 +66,31 @@ export function CertificationDetailScreen() {
           </div>
           <p className="mt-3 text-[13px] text-ink-muted italic">{cert.examInfo.note}</p>
         </div>
+
+        {cert.blueprints.length > 0 ? (
+          <div className="mt-10">
+            <h3 className="m-0 font-display text-base font-bold">Exam Domains</h3>
+            <div className="hy-grid-2 mt-3.5 grid grid-cols-2 gap-8">
+              {cert.blueprints.map((blueprint) => (
+                <div key={blueprint.title}>
+                  <p className="m-0 text-sm font-bold">{blueprint.title}</p>
+                  <p className="mt-1 text-[13px] text-ink-muted">{blueprint.details}</p>
+                  <ul className="m-0 mt-3 list-none p-0">
+                    {blueprint.domains.map((domain) => (
+                      <li
+                        key={domain.name}
+                        className="flex justify-between gap-4 border-b border-line py-2 text-sm"
+                      >
+                        <span>{domain.name}</span>
+                        <strong>{domain.weight}%</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         <div className="mt-10">
           <CheckList heading="Prep Tips" items={cert.prepTips} />
