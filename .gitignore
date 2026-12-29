@@ -25,3 +25,5 @@ dist-ssr
 
 # Impeccable design tool
 .impeccable/
+/PRODUCT.md
+/DESIGN.md
