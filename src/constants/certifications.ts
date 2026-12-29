@@ -1,9 +1,6 @@
-import ccieBadge from '../assets/certs/ccie.png';
 import ccnaBadge from '../assets/certs/ccna.png';
-import ccnpBadge from '../assets/certs/ccnp.png';
 import aPlusBadge from '../assets/certs/comptia-a-plus.png';
 import networkPlusBadge from '../assets/certs/comptia-network-plus.png';
-import { brand } from './theme';
 
 export type CertVendor = 'Cisco' | 'CompTIA';
 
@@ -36,7 +33,8 @@ export interface Certification {
   vendor: CertVendor;
   name: string;
   shortName: string;
-  badge: string;
+  /** Official badge. Omitted where the only file on hand is not the right badge. */
+  badge?: string;
   level: string;
   tagline: string;
   duration: string;
@@ -154,7 +152,6 @@ export const certifications: Certification[] = [
     vendor: 'Cisco',
     name: 'Cisco Certified Network Professional (CCNP) Enterprise',
     shortName: 'CCNP Enterprise',
-    badge: ccnpBadge,
     level: 'Professional',
     tagline: 'Enterprise core plus advanced routing: ENCOR and ENARSI.',
     duration: '3-6 months',
@@ -240,7 +237,6 @@ export const certifications: Certification[] = [
     vendor: 'Cisco',
     name: 'Cisco Certified Internetwork Expert (CCIE) Enterprise Infrastructure',
     shortName: 'CCIE',
-    badge: ccieBadge,
     level: 'Expert',
     tagline: 'The pinnacle of Cisco networking certification.',
     duration: '6-12+ months',
@@ -439,52 +435,24 @@ export function getCertification(slug: string | undefined): Certification | unde
   return certifications.find((c) => c.slug === slug);
 }
 
-/** Vendor-derived accent colours, mirroring the mockup's `certsWithHandlers` mapping. */
-export interface VendorAccent {
-  accent: string;
-  accentSoft: string;
-  glassBg: string;
-  glassBorder: string;
-}
-
-export function vendorAccent(vendor: CertVendor): VendorAccent {
-  return vendor === 'Cisco'
-    ? {
-        accent: brand.blueBright,
-        accentSoft: 'oklch(0.5 0.2 264 / 0.35)',
-        glassBg: 'oklch(0.5 0.2 264 / 0.28)',
-        glassBorder: 'oklch(0.65 0.18 264 / 0.5)',
-      }
-    : {
-        accent: brand.gold,
-        accentSoft: 'oklch(0.79 0.135 84 / 0.35)',
-        glassBg: 'oklch(0.79 0.135 84 / 0.28)',
-        glassBorder: 'oklch(0.85 0.1 88 / 0.6)',
-      };
-}
-
 /** Copy for the three certification list variants (all / Cisco / CompTIA). */
 export interface CertGroupCopy {
-  eyebrow: string;
   title: string;
   description: string;
 }
 
 export const certGroupCopy: Record<'all' | 'cisco' | 'comptia', CertGroupCopy> = {
   all: {
-    eyebrow: 'Certification Tracks',
     title: 'Five certifications. One clear path forward.',
     description:
       "Whether you're starting out or advancing toward expert level, there's a structured track waiting for you.",
   },
   cisco: {
-    eyebrow: 'Cisco Training',
     title: 'Cisco Networking Academy tracks',
     description:
       'CCNA, CCNP, and CCIE, taught by an accredited Cisco Networking Academy instructor.',
   },
   comptia: {
-    eyebrow: 'CompTIA Training',
     title: 'Vendor-neutral CompTIA tracks',
     description:
       'CompTIA A+ and Network+, a strong foundation on their own or alongside Cisco training.',

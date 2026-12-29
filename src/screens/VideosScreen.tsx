@@ -1,20 +1,40 @@
-import { VideoCard } from '../components/cards/VideoCard';
+import { WhatsAppAction } from '../components/ui/Action';
 import { PageBanner } from '../components/ui/PageBanner';
-import { bannerImages } from '../constants/bannerImages';
-import { Section } from '../components/ui/Section';
 import { videos } from '../constants/videos';
 
 export function VideosScreen() {
   return (
     <>
-      <PageBanner eyebrow="Videos" title="Training Video Library" image={bannerImages.videos} />
-      <Section background="page" padding="56px" style={{ paddingBottom: 96 }}>
-        <div className="hy-grid-3 grid grid-cols-3 gap-5">
-          {videos.map((video) => (
-            <VideoCard key={video.title} video={video} />
-          ))}
+      <PageBanner
+        title="Training video library"
+        description="Twelve short lessons on networking, Cisco, and CompTIA topics. They aren't online yet; this is what's coming."
+        shapes={[
+          ['trace', 'blue'],
+          ['quarter', 'gold'],
+          ['hex', 'pale'],
+          ['half', 'pale'],
+          ['arch', 'blue'],
+          ['quarter', 'blue'],
+        ]}
+      />
+      <section className="section">
+        <div className="wrap">
+          <ol className="lessons">
+            {videos.map((video) => (
+              <li key={video.title}>
+                <h2 className="h4">{video.title}</h2>
+                <p>{video.description}</p>
+                <span>{video.duration}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="after">
+            <WhatsAppAction tone="blue" message="Hello Hyperion, please tell me when the training videos are online.">
+              Tell me when they're online
+            </WhatsAppAction>
+          </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

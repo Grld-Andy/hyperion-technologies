@@ -25,14 +25,7 @@ export const site = {
     'Cisco, the Cisco logo, Cisco Networking Academy, CCNA, CCNP, and CCIE are trademarks or registered trademarks of Cisco Systems, Inc. CompTIA, CompTIA A+, and CompTIA Network+ are trademarks or registered trademarks of CompTIA, Inc. Hyperion Technologies is an independent training provider and is not endorsed by or affiliated with Cisco Systems, Inc. or CompTIA, Inc. unless otherwise stated.',
 } as const;
 
-/** The hero's "Live Track" side panel. */
-export const heroHighlight = {
-  eyebrow: 'Live Track / 200-301',
-  title: 'Cisco CCNA',
-  description:
-    'Networking fundamentals, IP connectivity, security basics, and automation, our most popular starting point.',
-  facts: [
-    { value: '8-12 wks', label: 'Typical duration' },
-    { value: 'Associate', label: 'Certification level' },
-  ],
-} as const;
+/** Opens WhatsApp with the message already typed. */
+export function whatsAppLink(message = "Hello Hyperion, I'd like advice on choosing a certification."): string {
+  return `${site.contact.whatsAppUrl}?text=${encodeURIComponent(message)}`;
+}

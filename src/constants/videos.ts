@@ -5,13 +5,6 @@ export interface TrainingVideo {
   description: string;
 }
 
-/**
- * The mockup used a single YouTube still for every card (no per-video source
- * was supplied), so the same thumbnail backs each tile here too.
- */
-export const VIDEO_THUMBNAIL_URL =
-  'https://img.youtube.com/vi/88-FENio9Yw/maxresdefault.jpg';
-
 export const videos: TrainingVideo[] = [
   {
     title: 'Introduction to Cisco Networking',
@@ -86,6 +79,3 @@ export const videos: TrainingVideo[] = [
     description: 'Core components every technician should know cold.',
   },
 ];
-
-/** Home page shows the first three. */
-export const featuredVideos = videos.slice(0, 3);

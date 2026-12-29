@@ -38,7 +38,7 @@ export function NavDropdown({
     return () => document.removeEventListener('keydown', onKey);
   }, [isOpen, onScheduleClose]);
 
-  const triggerClassName = `flex items-center gap-1 rounded-lg border-none px-3 py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] uppercase cursor-pointer transition-colors duration-150 ${isOpen ? 'bg-alt' : 'bg-transparent'} ${isActive ? 'text-blue' : 'text-ink'}`;
+  const triggerClassName = `nav-item${isActive ? ' is-active' : ''}`;
 
   if (!item.children) {
     return (
@@ -51,7 +51,7 @@ export function NavDropdown({
   return (
     <div
       ref={containerRef}
-      className="relative"
+      className="nav-group"
       onMouseEnter={() => onOpen(item.key)}
       onMouseLeave={onScheduleClose}
     >
@@ -59,31 +59,26 @@ export function NavDropdown({
         type="button"
         onClick={() => onToggle(item.key)}
         aria-expanded={isOpen}
-        aria-haspopup="menu"
         className={triggerClassName}
       >
         {item.label}
-        <ChevronDown size={12} aria-hidden />
+        <ChevronDown size={16} aria-hidden />
       </button>
 
-      {isOpen ? (
-        <div
-          role="menu"
-          className="absolute top-full left-0 flex min-w-[190px] flex-col gap-0.5 rounded-xl border border-line bg-card p-2 shadow-lift"
-        >
-          {item.children.map((child) => (
-            <Link
-              key={child.to}
-              to={child.to}
-              role="menuitem"
-              className="hy-dropdown-item rounded-lg px-3 py-[9px] text-left font-body text-[13px] font-medium text-ink"
-              onClick={onNavigate}
-            >
-              {child.label}
-            </Link>
-          ))}
-        </div>
-      ) : null}
+      <div
+        className={isOpen ? 'nav-menu is-open' : 'nav-menu'}
+        inert={!isOpen}
+      >
+        {item.children.map((child) => (
+          <Link
+            key={child.to}
+            to={child.to}
+            onClick={onNavigate}
+          >
+            {child.label}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

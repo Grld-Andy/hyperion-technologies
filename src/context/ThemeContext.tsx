@@ -1,6 +1,7 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cssVarNames, themes, type ThemeMode, type ThemePalette } from '../constants/theme';
+import { withTransition } from '../hooks/withTransition';
 
 export interface ThemeContextValue {
   mode: ThemeMode;
@@ -28,7 +29,7 @@ function readInitialMode(): ThemeMode {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>(readInitialMode);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const palette = themes[mode];
     (Object.keys(palette) as Array<keyof ThemePalette>).forEach((key) => {
@@ -44,7 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [mode]);
 
   const toggle = useCallback(() => {
-    setMode((m) => (m === 'light' ? 'dark' : 'light'));
+    withTransition(() => setMode((m) => (m === 'light' ? 'dark' : 'light')));
   }, []);
 
   const value = useMemo<ThemeContextValue>(

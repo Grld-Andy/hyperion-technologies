@@ -1,9 +1,8 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Button } from '../components/ui/Button';
+import { ActionLink, WhatsAppAction } from '../components/ui/Action';
 import { CheckList } from '../components/ui/CheckList';
-import { PageBanner } from '../components/ui/PageBanner';
-import { Section } from '../components/ui/Section';
+import { FaqList } from '../components/ui/FaqList';
 import { getCertification } from '../constants/certifications';
 import { routes } from '../constants/navigation';
 
@@ -14,99 +13,107 @@ export function CertificationDetailScreen() {
   // Unknown slug falls back to the list rather than rendering an empty page.
   if (!cert) return <Navigate to={routes.certifications} replace />;
 
+  const ask = `Hello Hyperion, I'm interested in ${cert.shortName}. When is the next intake and what does it cost?`;
+
   return (
     <>
-      <PageBanner
-        image={cert.badge}
-        imageStyle="badge"
-        eyebrow={`${cert.vendor} · ${cert.level}`}
-        title={cert.name}
-        description={cert.tagline}
-        align="left"
-        compact
-      >
-        <Link
-          to={routes.certifications}
-          className="mb-5 flex w-fit items-center gap-1.5 text-[13px] font-semibold text-gold-light"
-        >
-          <ArrowLeft size={15} aria-hidden />
-          Back to certifications
-        </Link>
-      </PageBanner>
-
-      <Section background="page" padding="64px" maxWidth={1000}>
-        <p className="m-0 text-[15px] leading-[1.75]">{cert.overview}</p>
-
-        <div className="hy-grid-2 mt-12 grid grid-cols-2 gap-8">
-          <CheckList heading="Who Should Take This" items={cert.whoShouldTake} />
-          <CheckList heading="Prerequisites" items={cert.prerequisites} />
-          <CheckList heading="Skills You'll Learn" items={cert.skillsLearned} />
-          <CheckList heading="Career Opportunities" items={cert.careerOpportunities} />
-        </div>
-
-        <div className="mt-10 rounded-2xl bg-alt p-7">
-          <h3 className="m-0 font-display text-base font-bold">Exam Info</h3>
-          <div className="mt-3.5 flex flex-col gap-1.5 text-sm">
-            <p className="m-0">
-              <strong>Exam:</strong> {cert.examInfo.examCodes.join(', ')}
-            </p>
-            <p className="m-0">
-              <strong>Delivered by:</strong> {cert.examInfo.deliveredBy}
-            </p>
-            <p className="m-0">
-              <strong>Format:</strong> {cert.examInfo.format}
-            </p>
+      <section className="banner">
+        <div className="wrap cert-banner">
+          <div>
+            <Link to={routes.certifications} className="back">
+              <ArrowLeft size={18} aria-hidden />
+              All certifications
+            </Link>
+            <h1 className="h1">{cert.name}</h1>
+            <p className="lead">{cert.tagline}</p>
           </div>
-          <p className="mt-3 text-[13px] text-ink-muted italic">{cert.examInfo.note}</p>
+          <div className={`cert-mark course-${cert.slug}`}>
+            {cert.badge ? (
+              <img src={cert.badge} alt={`${cert.shortName} badge`} />
+            ) : (
+              <span aria-hidden>{cert.shortName.split(' ')[0]}</span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap cert">
+        <div className="cert-main">
+          <p className="cert-overview">{cert.overview}</p>
+
+          <div className="cert-pair">
+            <CheckList heading="Who should take this" items={cert.whoShouldTake} />
+            <CheckList heading="Prerequisites" items={cert.prerequisites} />
+          </div>
+
+          <CheckList heading="Skills you'll learn" items={cert.skillsLearned} />
+
+          {cert.blueprints.length > 0 ? (
+            <section>
+              <h2 className="h3">What the exam covers</h2>
+              {cert.blueprints.map((blueprint) => {
+                const heaviest = Math.max(...blueprint.domains.map((d) => d.weight));
+                return (
+                  <div key={blueprint.title} className="blueprint">
+                    <h3 className="h4">{blueprint.title}</h3>
+                    <p>{blueprint.details}</p>
+                    <ul>
+                      {blueprint.domains.map((domain) => (
+                        <li key={domain.name}>
+                          <span>{domain.name}</span>
+                          <strong>{domain.weight}%</strong>
+                          <i style={{ width: `${(domain.weight / heaviest) * 100}%` }} aria-hidden />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </section>
+          ) : null}
+
+          <div className="cert-pair">
+            <CheckList heading="Career opportunities" items={cert.careerOpportunities} />
+            <CheckList heading="Prep tips" items={cert.prepTips} />
+          </div>
+          <p className="note">{cert.salaryInsight}</p>
+
+          <section>
+            <h2 className="h3">Questions about {cert.shortName}</h2>
+            <FaqList items={cert.faqs} openFirst />
+          </section>
         </div>
 
-        {cert.blueprints.length > 0 ? (
-          <div className="mt-10">
-            <h3 className="m-0 font-display text-base font-bold">Exam Domains</h3>
-            <div className="hy-grid-2 mt-3.5 grid grid-cols-2 gap-8">
-              {cert.blueprints.map((blueprint) => (
-                <div key={blueprint.title}>
-                  <p className="m-0 text-sm font-bold">{blueprint.title}</p>
-                  <p className="mt-1 text-[13px] text-ink-muted">{blueprint.details}</p>
-                  <ul className="m-0 mt-3 list-none p-0">
-                    {blueprint.domains.map((domain) => (
-                      <li
-                        key={domain.name}
-                        className="flex justify-between gap-4 border-b border-line py-2 text-sm"
-                      >
-                        <span>{domain.name}</span>
-                        <strong>{domain.weight}%</strong>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <aside className="cert-side" aria-label="Exam information">
+          <dl>
+            <div>
+              <dt>Duration</dt>
+              <dd>{cert.duration}</dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd>{cert.level}</dd>
+            </div>
+            <div>
+              <dt>{cert.examInfo.examCodes.length > 1 ? 'Exams' : 'Exam'}</dt>
+              {cert.examInfo.examCodes.map((code) => (
+                <dd key={code}>{code}</dd>
               ))}
             </div>
-          </div>
-        ) : null}
-
-        <div className="mt-10">
-          <CheckList heading="Prep Tips" items={cert.prepTips} />
-        </div>
-
-        <div className="mt-10">
-          <h3 className="m-0 font-display text-base font-bold">FAQs</h3>
-          <div className="mt-3.5 flex flex-col gap-3.5">
-            {cert.faqs.map((faq) => (
-              <div key={faq.question} className="border-b border-line pb-3.5">
-                <p className="m-0 text-sm font-bold">{faq.question}</p>
-                <p className="mt-1.5 text-sm leading-[1.6] text-ink-muted">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <p className="mt-8 text-[13px] text-ink-muted italic">{cert.salaryInsight}</p>
-
-        <Button to={routes.contact} variant="blue" size="lg" style={{ marginTop: 32 }}>
-          Talk to an Advisor About {cert.shortName} <ArrowRight size={15} aria-hidden />
-        </Button>
-      </Section>
+            <div>
+              <dt>Format</dt>
+              <dd>{cert.examInfo.format}</dd>
+            </div>
+            <div>
+              <dt>Delivered by</dt>
+              <dd>{cert.examInfo.deliveredBy}</dd>
+            </div>
+          </dl>
+          <p className="note">{cert.examInfo.note}</p>
+          <WhatsAppAction message={ask}>Ask about {cert.shortName}</WhatsAppAction>
+          <ActionLink to={routes.contact}>Contact an advisor</ActionLink>
+        </aside>
+      </div>
     </>
   );
 }

@@ -1,25 +1,36 @@
-import { ServiceCard } from '../components/cards/ServiceCard';
+import { ClosingCta } from '../components/sections/ClosingCta';
+import { ServiceRows } from '../components/sections/ServiceRows';
+import { WhatsAppAction } from '../components/ui/Action';
 import { PageBanner } from '../components/ui/PageBanner';
-import { bannerImages } from '../constants/bannerImages';
-import { Section } from '../components/ui/Section';
 import { services } from '../constants/services';
 
 export function ServicesScreen() {
   return (
     <>
       <PageBanner
-        image={bannerImages.services}
-        eyebrow="What We Do"
         title="Full-spectrum IT services"
         description="Certification training is our specialty, but our team supports the everyday technology needs of individuals, businesses, and schools."
-      />
-      <Section background="page">
-        <div className="hy-grid-2 grid grid-cols-2 gap-5">
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} variant="detailed" />
-          ))}
+        shapes={[
+          ['hex', 'gold'],
+          ['half', 'blue'],
+          ['trace', 'pale'],
+          ['arch', 'blue'],
+          ['quarter', 'pale'],
+          ['hex', 'blue'],
+        ]}
+      >
+        <div className="actions">
+          <WhatsAppAction message="Hello Hyperion, I'd like to ask about your IT services.">
+            Ask about a service
+          </WhatsAppAction>
         </div>
-      </Section>
+      </PageBanner>
+      <section className="section">
+        <div className="wrap">
+          <ServiceRows services={services} detailed />
+        </div>
+      </section>
+      <ClosingCta />
     </>
   );
 }

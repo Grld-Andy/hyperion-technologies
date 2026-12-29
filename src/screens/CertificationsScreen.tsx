@@ -1,11 +1,18 @@
 import { useMemo } from 'react';
-import { CertCard } from '../components/cards/CertCard';
+import { Link } from 'react-router-dom';
+import { CourseGrid } from '../components/sections/CourseGrid';
+import { TrackFinder } from '../components/sections/TrackFinder';
 import { PageBanner } from '../components/ui/PageBanner';
-import { bannerImages } from '../constants/bannerImages';
-import { Section } from '../components/ui/Section';
 import { certGroupCopy, certifications } from '../constants/certifications';
+import { routes } from '../constants/navigation';
 
 export type CertGroup = 'all' | 'cisco' | 'comptia';
+
+const tabs: Array<{ group: CertGroup; label: string; to: string }> = [
+  { group: 'all', label: 'All tracks', to: routes.certifications },
+  { group: 'cisco', label: 'Cisco', to: routes.ciscoTraining },
+  { group: 'comptia', label: 'CompTIA', to: routes.comptiaTraining },
+];
 
 /**
  * Serves three routes that differ only by vendor filter and banner copy:
@@ -21,19 +28,20 @@ export function CertificationsScreen({ group = 'all' }: { group?: CertGroup }) {
 
   return (
     <>
-      <PageBanner
-        image={bannerImages.certifications}
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        description={copy.description}
-      />
-      <Section background="page">
-        <div className="flex flex-wrap gap-5">
-          {visible.map((cert) => (
-            <CertCard key={cert.slug} cert={cert} />
-          ))}
+      <PageBanner title={copy.title} description={copy.description} />
+      <section className="section">
+        <div className="wrap">
+          <nav className="chips" aria-label="Filter tracks by vendor">
+            {tabs.map((tab) => (
+              <Link key={tab.group} to={tab.to} aria-current={tab.group === group ? 'page' : undefined}>
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
+          <CourseGrid courses={visible} />
         </div>
-      </Section>
+      </section>
+      <TrackFinder />
     </>
   );
 }

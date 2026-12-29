@@ -1,5 +1,5 @@
 /**
- * Design tokens extracted from the Hyperion Redesign mockup.
+ * Hyperion design tokens.
  *
  * `brand` values are mode-independent (the navy / gold / blue identity).
  * `themes` holds the two surface palettes; they are published to the document
@@ -40,7 +40,7 @@ export const themes: Record<ThemeMode, ThemePalette> = {
     cardBg: '#ffffff',
     headerBg: '#ffffff',
     text: 'oklch(0.19 0.035 265)',
-    textMuted: 'oklch(0.53 0.032 258)',
+    textMuted: 'oklch(0.46 0.035 258)',
     border: 'oklch(0.918 0.012 255)',
     inputBg: '#ffffff',
   },
@@ -67,36 +67,3 @@ export const cssVarNames: Record<keyof ThemePalette, string> = {
   border: '--border',
   inputBg: '--input-bg',
 };
-
-/** Shorthands for the `var(--x)` strings, so components stay readable. */
-export const t = {
-  pageBg: 'var(--page-bg)',
-  altBg: 'var(--alt-bg)',
-  cardBg: 'var(--card-bg)',
-  headerBg: 'var(--header-bg)',
-  text: 'var(--text)',
-  textMuted: 'var(--text-muted)',
-  border: 'var(--border)',
-  inputBg: 'var(--input-bg)',
-} as const;
-
-export const fonts = {
-  display: "'Plus Jakarta Sans', sans-serif",
-  body: "'Inter', sans-serif",
-  mono: "'JetBrains Mono', monospace",
-} as const;
-
-export const shadows = {
-  lift: '0 18px 40px -18px oklch(0.28 0.11 265 / 0.35)',
-  liftSoft: '0 18px 40px -18px oklch(0.28 0.11 265 / 0.2)',
-  card: '0 1px 2px oklch(0.28 0.11 265 / 0.06), 0 24px 60px -24px oklch(0.28 0.11 265 / 0.25)',
-  cardSoft: '0 1px 2px oklch(0.28 0.11 265 / 0.06), 0 8px 24px -12px oklch(0.28 0.11 265 / 0.18)',
-  dropdown: '0 18px 40px -18px oklch(0.28 0.11 265 / 0.35)',
-} as const;
-
-export const layout = {
-  maxWidth: 1280,
-  gutter: 32,
-} as const;
-
-export const EASE = 'cubic-bezier(0.22,1,0.36,1)';

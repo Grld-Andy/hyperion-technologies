@@ -2,27 +2,33 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from './Footer';
 import { Header } from './Header';
-import { WhatsAppButton } from './WhatsAppButton';
+import { whatsAppLink } from '../../constants/site';
+import { WhatsAppIcon } from '../brand/WhatsAppIcon';
 
-/** Restores the mockup's `window.scrollTo(0, 0)` on every page change. */
+/** Starts every page at the top. */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
 }
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-page font-body text-ink transition-colors duration-300">
+    <div className="page">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <ScrollToTop />
       <Header />
-      <main className="flex-1">
+      <main id="main">
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <a className="float" href={whatsAppLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <WhatsAppIcon size={30} />
+      </a>
     </div>
   );
 }

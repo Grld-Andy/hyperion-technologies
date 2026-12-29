@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import logo from '../../assets/hyperion-logo.jpg';
+import mark from '../../assets/hyperion-mark.png';
 import { navItems, routes } from '../../constants/navigation';
 import { site } from '../../constants/site';
 import { useTheme } from '../../hooks/useTheme';
-import { Button } from '../ui/Button';
+import { WhatsAppAction } from '../ui/Action';
 import { NavDropdown } from './NavDropdown';
 
 const DROPDOWN_CLOSE_DELAY = 180;
@@ -33,10 +33,12 @@ export function Header() {
   }, []);
 
   // Any navigation closes whatever menu is open.
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setOpenKey(null);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
@@ -47,92 +49,81 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-header transition-colors duration-300">
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-8">
-        <Link to={routes.home} className="flex items-center gap-2.5 text-ink">
-          <img src={logo} alt={site.name} className="h-[42px] w-[42px] rounded-lg object-contain" />
-          <span className="flex flex-col items-start leading-[1.15]">
-            <span className="font-display text-base font-extrabold tracking-[-0.01em] text-ink">
-              {site.wordmark}
-            </span>
-            <span className="font-mono text-[9px] font-medium tracking-[0.16em] text-ink-muted">
-              {site.wordmarkSub}
-            </span>
+    <header className="header">
+      <div className="header-in">
+        <Link to={routes.home} className="brand">
+          <span className="brand-mark">
+            <img src={mark} alt="" />
+          </span>
+          <span className="brand-name">
+            {site.wordmark}
+            <small>{site.wordmarkSub}</small>
           </span>
         </Link>
 
-        <nav className="hy-nav-links flex items-center gap-1" aria-label="Primary">
-          {navItems.map((item) => (
-            <NavDropdown
-              key={item.key}
-              item={item}
-              isActive={isItemActive(item.key, item.to, item.matches)}
-              isOpen={openKey === item.key}
-              onOpen={openDropdown}
-              onScheduleClose={scheduleClose}
-              onToggle={toggleDropdown}
-              onNavigate={() => setOpenKey(null)}
-            />
-          ))}
+        <nav className="nav" aria-label="Primary">
+          {navItems
+            .filter((item) => item.key !== 'home')
+            .map((item) => (
+              <NavDropdown
+                key={item.key}
+                item={item}
+                isActive={isItemActive(item.key, item.to, item.matches)}
+                isOpen={openKey === item.key}
+                onOpen={openDropdown}
+                onScheduleClose={scheduleClose}
+                onToggle={toggleDropdown}
+                onNavigate={() => setOpenKey(null)}
+              />
+            ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="header-end">
           <button
             type="button"
+            className="round"
             onClick={toggle}
             aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="flex h-9.5 w-9.5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-transparent text-ink"
           >
-            {mode === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {mode === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-
-          <div className="hy-navbar-cta">
-            <Button to={routes.contact} variant="blue" style={{ padding: '11px 20px', fontSize: 13, fontWeight: 600 }}>
-              Talk to an Advisor
-            </Button>
-          </div>
-
+          <span className="header-cta">
+            <WhatsAppAction tone="blue">Talk to an advisor</WhatsAppAction>
+          </span>
           <button
             type="button"
+            className="round menu-toggle"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="hy-mobile-toggle hidden h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full border border-line bg-transparent text-ink"
+            aria-controls="mobile-menu"
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {mobileOpen ? (
-        <div className="hy-mobile-menu flex flex-col gap-1 border-t border-line bg-header px-8 pt-3 pb-5">
-          {navItems.map((item) => (
-            <div key={item.key} className="flex flex-col">
-              {item.to ? (
-                <Link
-                  to={item.to}
-                  className="py-2.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-ink uppercase"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span className="pt-2.5 pb-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-ink-muted uppercase">
-                  {item.label}
-                </span>
-              )}
-              {item.children?.map((child) => (
-                <Link key={child.to} to={child.to} className="py-2 pl-3 text-sm text-ink">
-                  {child.label}
-                </Link>
-              ))}
-            </div>
-          ))}
-
-          <Button to={routes.contact} variant="blue" fullWidth style={{ marginTop: 8 }}>
-            Talk to an Advisor
-          </Button>
-        </div>
-      ) : null}
+      <div className={mobileOpen ? 'fold mobile-fold is-open' : 'fold mobile-fold'} inert={!mobileOpen}>
+        <nav className="mobile-menu" id="mobile-menu" aria-label="Mobile">
+          {navItems.map((item) =>
+            item.to ? (
+              <Link key={item.key} to={item.to} className="mobile-top">
+                {item.label}
+              </Link>
+            ) : (
+              <div key={item.key}>
+                <span className="mobile-top">{item.label}</span>
+                {item.children?.map((child) => (
+                  <Link key={child.to} to={child.to}>
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            ),
+          )}
+          <WhatsAppAction />
+        </nav>
+      </div>
     </header>
   );
 }
